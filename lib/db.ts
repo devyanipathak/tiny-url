@@ -1,16 +1,16 @@
 // lib/db.ts
-import { Pool } from "pg";
+import { Pool, QueryResultRow } from "pg";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL env var is not set");
 }
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL, // <-- lowercase c, correct key
+  connectionString: process.env.DATABASE_URL,
   max: 10,
 });
 
-export async function query<T = any>(
+export async function query<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params?: any[]
 ): Promise<{ rows: T[] }> {
